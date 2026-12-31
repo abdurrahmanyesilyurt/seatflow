@@ -99,6 +99,10 @@ function Initialize-Demo {
     Write-Ok "gateway is ready"
 
     Write-Step "Fetching the catalog (anonymous, served from HybridCache/Redis after the first call)"
+    # A gateway that is ready can still answer 502 for a moment while Catalog's own pod is joining the service.
+    Wait-Until -TimeoutSeconds 30 -What "the catalog" -Condition {
+        (Invoke-Api -Method GET -Path "/api/catalog/events").Status -eq 200
+    } | Out-Null
     $events = (Invoke-Api -Method GET -Path "/api/catalog/events").Body
     if (-not $events) { Fail "the catalog has no events" }
     $script:event = $events[0]
