@@ -1,0 +1,9 @@
+{
+  "bookingId": "24351c5e-30f9-577f-ac26-754231e3e4cf",
+  "userId": "usr_1",
+  "userEmail": "alice@example.com",
+  "eventTitle": "Jazz Under the Stars",
+  "amount": 2400.50,
+  "currency": "TRY",
+  "reason": "booking_expired"
+}
