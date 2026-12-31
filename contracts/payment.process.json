@@ -1,0 +1,7 @@
+{
+  "bookingId": "24351c5e-30f9-577f-ac26-754231e3e4cf",
+  "userId": "usr_1",
+  "amount": 2400.50,
+  "currency": "TRY",
+  "paymentToken": "tok_visa"
+}

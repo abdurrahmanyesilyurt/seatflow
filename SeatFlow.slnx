@@ -14,6 +14,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/SeatFlow.Booking.IntegrationTests/SeatFlow.Booking.IntegrationTests.csproj" />
     <Project Path="tests/SeatFlow.Booking.UnitTests/SeatFlow.Booking.UnitTests.csproj" />
+    <Project Path="tests/SeatFlow.Contracts.Tests/SeatFlow.Contracts.Tests.csproj" />
     <Project Path="tests/SeatFlow.Payment.IntegrationTests/SeatFlow.Payment.IntegrationTests.csproj" />
     <Project Path="tests/SeatFlow.Testing/SeatFlow.Testing.csproj" />
   </Folder>

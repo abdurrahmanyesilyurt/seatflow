@@ -272,6 +272,8 @@ cd src/Notification && pytest && ruff check .  # Python service
 
 - **Unit** (`tests/SeatFlow.Booking.UnitTests`): the saga state machine and the UUIDv5 idempotency ids (checked against
   the RFC 4122 test vector).
+- **Contract** (`tests/SeatFlow.Contracts.Tests`): the JSON of every message is pinned to a file in `contracts/`, and the
+  Python service runs its handlers on the same files. Renaming a field on either side fails the build. No Docker needed.
 - **Integration** (`tests/*IntegrationTests`): the real services on real containers, through real HTTP and real JWTs.
   A test bus plays the other services on RabbitMQ: idempotent replay, concurrent retries, the 25-customer seat race,
   all-or-nothing multi-seat holds, the Redis-loss scenario, payment success/decline, duplicate delivery processed once,
@@ -289,6 +291,7 @@ src/
     SeatFlow.ServiceDefaults  OpenTelemetry, health checks, JWT validation, health probe
   Catalog/  Booking/  Payment/  Gateway/   ASP.NET Core services (Minimal APIs, EF Core migrations)
   Notification/                            Python service (FastAPI, aio-pika, asyncpg, aiosmtplib)
+contracts/                                 one JSON sample per message, shared by the .NET and Python tests
 tests/                                     xUnit v3 + Testcontainers
 deploy/k8s/  deploy/kind/                  kustomize manifests, kind cluster config
 scripts/                                   demo.ps1 / demo.sh, kind-up.ps1 / kind-up.sh
@@ -299,7 +302,7 @@ scripts/                                   demo.ps1 / demo.sh, kind-up.ps1 / kin
 - The outbox guarantees delivery, not global ordering across replicas; consumers rely on state guards, not order.
 - One PostgreSQL server hosts all service databases to keep the demo light.
 - The dev token issuer keeps the gateway at one replica (its key is generated at startup unless one is mounted).
-- Next: Helm chart, HPA on queue depth (KEDA), contract tests for the message schemas, k6 load test of the seat race.
+- Next: Helm chart, HPA on queue depth (KEDA), k6 load test of the seat race.
 
 ## License
 
