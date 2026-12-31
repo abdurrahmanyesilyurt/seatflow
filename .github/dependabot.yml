@@ -1,0 +1,66 @@
+# Monthly and grouped, so updates arrive as one small PR per ecosystem.
+# Major versions, and new minor lines of the base images (Python 3.13, .NET 10), are moved by hand.
+# Security updates are not affected by the ignore rules.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      nuget:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /src/Notification
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      pip:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: docker
+    directories:
+      - /src/Booking/SeatFlow.Booking.Api
+      - /src/Catalog/SeatFlow.Catalog.Api
+      - /src/Gateway/SeatFlow.Gateway
+      - /src/Payment/SeatFlow.Payment.Api
+      - /src/Notification
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      docker:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      docker-compose:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns: ['*']
