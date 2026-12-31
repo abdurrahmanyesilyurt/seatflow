@@ -82,9 +82,15 @@ setup() {
   ok "gateway is ready"
 
   step "Fetching the catalog"
-  api GET /api/catalog/events
-  EVENT_ID=$(jq -r '.[0].id' <<<"$BODY")
-  [[ $EVENT_ID != null ]] || fail "the catalog has no events"
+  # A gateway that is ready can still answer 502 for a moment while Catalog's own pod is joining the service.
+  for _ in $(seq 1 60); do
+    api GET /api/catalog/events
+    [[ $STATUS == 200 ]] && break
+    sleep 0.5
+  done
+  [[ $STATUS == 200 ]] || fail "the catalog did not answer (HTTP $STATUS)"
+  EVENT_ID=$(jq -r '.[0].id // empty' <<<"$BODY")
+  [[ -n $EVENT_ID ]] || fail "the catalog has no events"
   ok "using '$(jq -r '.[0].title' <<<"$BODY")' ($EVENT_ID)"
 
   step "Waiting for Booking to receive the event over RabbitMQ"
